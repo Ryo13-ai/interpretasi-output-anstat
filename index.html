@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membaca Output Statistik · Persiapan UAS Anstat</title>
+<meta name="description" content="Panduan membaca dan menafsirkan output statistik untuk UAS Analisis Statistika: ANOVA, faktorial, regresi, RSM, dan ANCOVA — dengan 30 latihan interpretasi.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d7d74'/><path d='M24 72V40M42 72V28M60 72V52M78 72V34' stroke='white' stroke-width='10' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#content">Lompat ke konten</a>
+<div class="readbar" id="readbar"></div>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">OUT</span>
+      <span>Membaca Output <span class="brand__sub">· Persiapan UAS Anstat</span></span>
+    </a>
+    <nav class="topnav" aria-label="Navigasi utama">
+      <a href="index.html" aria-current="page">Beranda</a>
+      <a href="fondasi.html">Fondasi</a>
+      <a href="anova.html">ANOVA</a>
+      <a href="faktorial.html">Faktorial</a>
+      <a href="regresi.html">Regresi</a>
+      <a href="latihan.html">Latihan</a>
+      <button class="iconbtn" id="themeToggle" type="button" aria-label="Ganti tema"></button>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+
+<section class="hero">
+  <div class="hero__in">
+    <span class="hero__pill">✓ Disusun mengikuti kisi-kisi dosen</span>
+    <h1>UAS-nya bukan soal hitung-hitungan.<br><em>UAS-nya soal membaca.</em></h1>
+    <p class="hero__lead">
+      Dosen Anda sudah memberi bocoran: yang diuji adalah <strong>kemampuan menafsirkan
+      output statistik</strong>. Hitungannya paling-paling tambah, kurang, kali, bagi —
+      misalnya mencari derajat bebas. Jadi yang perlu dilatih bukan rumus panjang,
+      melainkan <strong>mata yang terlatih membaca tabel</strong>.
+    </p>
+    <div class="hero__cta">
+      <a class="btn btn--primary" href="fondasi.html">Mulai dari fondasi →</a>
+      <a class="btn" href="latihan.html">Langsung latihan baca output</a>
+      <a class="btn" href="#df">Lihat tabel derajat bebas</a>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>5</b><span>langkah baca output</span></div>
+    <div class="stat"><b>12</b><span>jenis output dibedah</span></div>
+    <div class="stat"><b>30</b><span>latihan interpretasi</span></div>
+    <div class="stat"><b>1</b><span>tabel rumus df</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section__head">
+    <div class="section__kicker">Kisi-kisi</div>
+    <h2>Apa artinya “soal interpretasi”?</h2>
+  </div>
+
+  <div class="vs">
+    <div>
+      <h4 style="margin-top:0">❌ Yang <em>tidak</em> akan ditanya</h4>
+      <ul style="margin-bottom:0">
+        <li>Menghitung $SS$ dari 45 angka mentah dengan tangan</li>
+        <li>Menurunkan rumus sebaran $F$</li>
+        <li>Menghitung <em>eigenvalue</em> dengan rumus kuadrat</li>
+        <li>Mengerjakan simpleks sepuluh iterasi</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="margin-top:0">✓ Yang <em>akan</em> ditanya</h4>
+      <ul style="margin-bottom:0">
+        <li>“Dari output ini, apa kesimpulan Anda?”</li>
+        <li>“Lengkapi sel yang kosong pada tabel ANOVA”</li>
+        <li>“Berapa derajat bebas galatnya? Jelaskan.”</li>
+        <li>“Mengapa $p$ besar padahal $R^2$ tinggi?”</li>
+        <li>“Apa arti nilai 0,023 pada kolom P?”</li>
+        <li>“Grafik ini menunjukkan ada interaksi atau tidak?”</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box box--inti">
+    <div class="box__t">Kabar baiknya</div>
+    <p style="margin-bottom:0">
+      Soal interpretasi itu <strong>jauh lebih mudah dikuasai</strong> daripada soal hitungan,
+      karena polanya sedikit dan berulang. Hampir semua output statistik — apa pun jenis
+      ujinya — punya <strong>struktur yang sama</strong>. Begitu Anda hafal strukturnya,
+      output yang belum pernah Anda lihat pun bisa dibaca.
+      Situs ini mengajarkan struktur itu, lalu melatihnya dengan 30 soal.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section__head">
+    <div class="section__kicker">Rutinitas</div>
+    <h2>Lima langkah membaca output apa pun</h2>
+    <p>
+      Hafalkan urutan ini. Dipakai untuk ANOVA, regresi, faktorial, ANCOVA — semuanya sama.
+      Kalau di ujian Anda bingung harus mulai dari mana, mulai dari langkah 1.
+    </p>
+  </div>
+
+  <ol class="steps">
+    <li><strong>Ini sedang membandingkan apa?</strong>
+      Baca judul output dan <em>nama-nama baris</em> di kolom pertama. Baris itu memberi tahu
+      Anda apa saja yang sedang diuji. Kalau ada baris bernama “Interaksi”, berarti ada dua
+      faktor. Kalau ada “Lack of Fit”, berarti ada titik yang diulang.
+      <em>Jangan lihat angka dulu.</em></li>
+
+    <li><strong>Periksa derajat bebasnya.</strong>
+      Kolom DF adalah <em>cap jari</em> percobaan: dari situ Anda tahu berapa banyak kelompok,
+      berapa ulangan, dan berapa data seluruhnya. Pastikan
+      <strong>df semua baris dijumlahkan sama dengan df total</strong>.
+      Kalau tidak sama, ada yang salah Anda baca.
+      <a href="#df">Tabel rumusnya ada di bawah.</a></li>
+
+    <li><strong>Baca kolom P, satu baris pada satu waktu.</strong>
+      $P &lt; 0{,}05$ → <em>berpengaruh nyata</em>. $P &gt; 0{,}05$ → <em>belum terbukti berpengaruh</em>.
+      Kerjakan dari baris paling bawah ke atas: <strong>interaksi dulu, baru efek utama</strong>.
+      Kalau interaksinya nyata, efek utama tidak boleh dibaca sendirian.</li>
+
+    <li><strong>Lihat juga seberapa besar efeknya.</strong>
+      $P$ hanya menjawab “nyata atau tidak”, bukan “penting atau tidak”.
+      Lihat $R^2$, persen kontribusi, atau selisih rata-rata.
+      Efek bisa nyata secara statistik tapi terlalu kecil untuk diurus.</li>
+
+    <li><strong>Tulis kesimpulan dalam bahasa masalahnya.</strong>
+      Bukan “$F$ hitung lebih besar dari $F$ tabel sehingga $H_0$ ditolak”, melainkan
+      “<em>jenis mesin berpengaruh nyata terhadap jumlah cacat, dan mesin M1 menghasilkan
+      cacat paling sedikit</em>”. Pemeriksa mencari kalimat kedua, bukan yang pertama.</li>
+  </ol>
+
+  <div class="box box--tips">
+    <div class="box__t">Satu kebiasaan yang menyelamatkan banyak nilai</div>
+    <p style="margin-bottom:0">
+      Sebelum menulis apa pun, <strong>lingkari kolom DF dan kolom P</strong> di lembar soal.
+      Dua kolom itu yang menjawab 80% pertanyaan interpretasi. Kolom SS dan MS biasanya
+      hanya alat untuk sampai ke sana.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="df">
+  <div class="section__head">
+    <div class="section__kicker">Satu-satunya hitungan yang perlu</div>
+    <h2>Tabel derajat bebas</h2>
+    <p>
+      Dosen Anda menyebut derajat bebas secara khusus — jadi inilah yang paling mungkin
+      keluar sebagai soal hitungan. Semuanya cuma tambah dan kurang.
+    </p>
+  </div>
+
+  <div class="box box--rumus">
+    <div class="box__t">Satu gagasan yang mendasari semuanya</div>
+    <div class="fx" style="margin:.4rem 0;background:transparent;border-left-color:var(--green)">
+      $$df = (\text{banyaknya angka bebas}) - (\text{banyaknya hal yang sudah ditaksir})$$
+    </div>
+    <p style="margin-bottom:0">
+      <strong>Analoginya:</strong> Anda punya 5 angka dan sudah tahu rata-ratanya.
+      Empat angka pertama boleh apa saja, tetapi angka kelima <em>terpaksa</em> mengikuti
+      agar rata-ratanya pas. Jadi yang benar-benar bebas hanya 4 — itulah $df = n - 1$.
+      Setiap kali sebuah nilai ditaksir dari data, satu derajat bebas “terpakai”.
+    </p>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Semua rumus df yang mungkin keluar. $N$ = total data.</caption>
+      <thead><tr><th>Baris pada output</th><th>Rumus df</th><th>Contoh</th></tr></thead>
+      <tbody>
+        <tr><th colspan="3" style="background:var(--surface-2)">ANOVA satu arah — $k$ kelompok</th></tr>
+        <tr><td>Perlakuan</td><td class="num">$k-1$</td><td class="num">4 metode → 3</td></tr>
+        <tr><td>Galat</td><td class="num">$N-k$</td><td class="num">24 − 4 = 20</td></tr>
+        <tr><td>Total</td><td class="num">$N-1$</td><td class="num">23</td></tr>
+
+        <tr><th colspan="3" style="background:var(--surface-2)">ANOVA dua arah — $a \times b$, $n$ ulangan</th></tr>
+        <tr><td>Faktor A</td><td class="num">$a-1$</td><td class="num">3 mesin → 2</td></tr>
+        <tr><td>Faktor B</td><td class="num">$b-1$</td><td class="num">2 shift → 1</td></tr>
+        <tr><td>Interaksi A×B</td><td class="num">$(a-1)(b-1)$</td><td class="num">2 × 1 = 2</td></tr>
+        <tr><td>Galat <em>(ada ulangan)</em></td><td class="num">$ab(n-1)$</td><td class="num">6 × 3 = 18</td></tr>
+        <tr><td>Galat <em>(tanpa ulangan)</em></td><td class="num bad">$(a-1)(b-1)$</td><td class="num">interaksi jadi galat</td></tr>
+        <tr><td>Total</td><td class="num">$abn-1$</td><td class="num">23</td></tr>
+
+        <tr><th colspan="3" style="background:var(--surface-2)">Faktorial $2^k$ dan $2^{k-p}$</th></tr>
+        <tr><td>Tiap suku (A, B, AB, …)</td><td class="num">selalu <strong>1</strong></td><td class="num">—</td></tr>
+        <tr><td>Total suku yang bisa ditaksir</td><td class="num">$2^{k-p}-1$</td><td class="num">$2^4-1=15$</td></tr>
+        <tr><td>Galat (gabungan suku kecil)</td><td class="num">banyaknya suku yang digabung</td><td class="num">10 suku → 10</td></tr>
+
+        <tr><th colspan="3" style="background:var(--surface-2)">Regresi — $p$ prediktor</th></tr>
+        <tr><td>Regresi</td><td class="num">$p$</td><td class="num">3 prediktor → 3</td></tr>
+        <tr><td>Galat sisa</td><td class="num">$n-p-1$</td><td class="num">15 − 3 − 1 = 11</td></tr>
+        <tr><td>Total</td><td class="num">$n-1$</td><td class="num">14</td></tr>
+        <tr><td>Pure error</td><td class="num">$\sum (n_i - 1)$ atas titik yang diulang</td><td class="num">5 titik pusat → 4</td></tr>
+        <tr><td>Lack of fit</td><td class="num">$df_{\text{sisa}} - df_{\text{pure error}}$</td><td class="num">7 − 4 = 3</td></tr>
+
+        <tr><th colspan="3" style="background:var(--surface-2)">ANCOVA — $k$ kelompok, 1 kovariat</th></tr>
+        <tr><td>Kovariat</td><td class="num">1</td><td class="num">—</td></tr>
+        <tr><td>Perlakuan (disesuaikan)</td><td class="num">$k-1$</td><td class="num">3 diet → 2</td></tr>
+        <tr><td>Galat (disesuaikan)</td><td class="num bad">$N-k-1$</td><td class="num">15 − 3 − 1 = 11</td></tr>
+        <tr><td>Total (disesuaikan)</td><td class="num">$N-2$</td><td class="num">13</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box box--awas">
+    <div class="box__t">Dua jebakan df yang paling sering</div>
+    <ol style="margin-bottom:0">
+      <li><strong>ANOVA dua arah tanpa ulangan.</strong> Kalau tiap kombinasi hanya dicoba
+        sekali, <em>interaksi tidak bisa diuji</em> — baris interaksi hilang dan df-nya
+        dipakai sebagai galat. Ciri di output: tidak ada baris “Interaksi”, dan
+        $df_{\text{galat}} = (a-1)(b-1)$.</li>
+      <li><strong>ANCOVA kehilangan satu df.</strong> $df$ galatnya $N-k-1$, bukan $N-k$.
+        Satu df “dipakai” untuk menaksir kemiringan kovariat $b$. Ini soal favorit
+        karena bedanya cuma satu angka.</li>
+    </ol>
+  </div>
+
+  <div class="cek">
+    <div class="cek__t">Coba jawab dulu</div>
+    <p style="margin-bottom:0">
+      Sebuah output ANOVA menunjukkan $df_{\text{perlakuan}} = 4$ dan $df_{\text{total}} = 34$.
+      Berapa kelompok yang dibandingkan, berapa data seluruhnya, dan berapa $df$ galatnya?
+    </p>
+    <details class="solve" style="margin-top:.8rem">
+      <summary>Lihat jawaban</summary>
+      <div class="inner">
+        <p style="margin-bottom:0">
+          $df_{\text{perlakuan}} = k - 1 = 4 \Rightarrow \mathbf{k = 5}$ kelompok.<br>
+          $df_{\text{total}} = N - 1 = 34 \Rightarrow \mathbf{N = 35}$ data.<br>
+          $df_{\text{galat}} = N - k = 35 - 5 = \mathbf{30}$.
+          Periksa: $4 + 30 = 34$ ✓ — jumlahnya pas dengan df total.
+        </p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section__head">
+    <div class="section__kicker">Peta materi</div>
+    <h2>Empat kelompok output yang perlu dikuasai</h2>
+  </div>
+
+  <div class="courses">
+    <a class="course" href="fondasi.html">
+      <div class="course__n">1</div>
+      <h3>Fondasi membaca output</h3>
+      <p>
+        Enam angka yang selalu muncul (SS, df, MS, F, P, R²) dan apa arti masing-masing.
+        Cara melengkapi tabel yang bolong. Arti $p$-value yang sebenarnya.
+        Bank kalimat kesimpulan siap pakai.
+      </p>
+      <div class="course__tags"><span>SS · df · MS · F · P</span><span>Tabel bolong</span><span>Kalimat jawaban</span></div>
+    </a>
+
+    <a class="course" href="anova.html">
+      <div class="course__n">2</div>
+      <h3>Output ANOVA</h3>
+      <p>
+        ANOVA satu arah dan dua arah, plot interaksi, uji lanjut Tukey beserta
+        huruf pengelompokannya, serta empat plot diagnostik residual —
+        semuanya dibedah angka per angka.
+      </p>
+      <div class="course__tags"><span>Satu arah</span><span>Dua arah</span><span>Interaksi</span><span>Tukey</span><span>Residual</span></div>
+    </a>
+
+    <a class="course" href="faktorial.html">
+      <div class="course__n">3</div>
+      <h3>Output rancangan faktorial</h3>
+      <p>
+        Tabel efek dan koefisien, diagram Pareto, plot peluang normal efek,
+        struktur alias dan resolusi, <em>main effects plot</em> dan
+        <em>interaction plot</em>, serta cara membaca model tereduksi.
+      </p>
+      <div class="course__tags"><span>Efek &amp; koefisien</span><span>Pareto</span><span>Normal plot</span><span>Alias</span></div>
+    </a>
+
+    <a class="course" href="regresi.html">
+      <div class="course__n">4</div>
+      <h3>Output regresi, RSM, dan ANCOVA</h3>
+      <p>
+        Tabel koefisien dengan T, P, dan VIF; perbedaan R² dan R² disesuaikan;
+        uji <em>lack of fit</em>; titik stasioner dan eigenvalue pada permukaan respons;
+        serta rata-rata terkoreksi pada ANCOVA.
+      </p>
+      <div class="course__tags"><span>Koefisien</span><span>VIF</span><span>R²</span><span>Lack of fit</span><span>ANCOVA</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section__head">
+    <div class="section__kicker">Peringatan</div>
+    <h2>Lima salah tafsir yang paling sering muncul</h2>
+    <p>Kelima-limanya adalah “jawaban yang terdengar benar” — dan karena itulah berbahaya.</p>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Kalimat yang terdengar benar</th><th>Kenapa salah</th><th>Yang benar</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="bad">“$p = 0{,}03$ berarti peluang $H_0$ benar hanya 3%.”</td>
+          <td>$p$ bukan peluang hipotesis benar. $p$ adalah peluang <em>mendapat data seekstrem ini</em> seandainya $H_0$ benar.</td>
+          <td class="opt">“Jika tidak ada pengaruh, data seperti ini hanya muncul 3 kali dari 100.”</td>
+        </tr>
+        <tr>
+          <td class="bad">“$p = 0{,}40$ berarti terbukti tidak ada pengaruh.”</td>
+          <td>Tidak menolak $H_0$ ≠ menerima $H_0$. Bisa jadi datanya terlalu sedikit untuk mendeteksi.</td>
+          <td class="opt">“Belum cukup bukti untuk menyatakan ada pengaruh.”</td>
+        </tr>
+        <tr>
+          <td class="bad">“$R^2 = 99\%$ berarti modelnya bagus.”</td>
+          <td>$R^2$ naik terus setiap prediktor ditambah, dan tidak memeriksa bentuk modelnya.</td>
+          <td class="opt">Lihat juga $R^2$ disesuaikan, uji <em>lack of fit</em>, dan plot residual.</td>
+        </tr>
+        <tr>
+          <td class="bad">“Faktor A signifikan, jadi pakai A level tinggi.”</td>
+          <td>Kalau interaksi signifikan, efek A bergantung pada level faktor lain.</td>
+          <td class="opt">Baca interaksi lebih dulu; baru simpulkan per kombinasi.</td>
+        </tr>
+        <tr>
+          <td class="bad">“Koefisiennya besar, jadi faktornya penting.”</td>
+          <td>Besarnya koefisien bergantung pada <em>satuan</em> prediktornya.</td>
+          <td class="opt">Bandingkan nilai $T$, nilai $P$, atau koefisien dalam satuan kode.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section__head">
+    <div class="section__kicker">Rencana belajar</div>
+    <h2>Kalau waktunya tinggal sedikit</h2>
+  </div>
+
+  <div class="grid grid--3">
+    <div class="card">
+      <h4>Punya 2 jam</h4>
+      <p>
+        Baca <a href="fondasi.html">Fondasi</a> sampai habis (terutama tabel df dan
+        bank kalimat), lalu kerjakan 10 latihan pertama. Itu sudah menutup
+        sebagian besar bentuk soal.
+      </p>
+    </div>
+    <div class="card">
+      <h4>Punya 1 hari</h4>
+      <p>
+        Fondasi → ANOVA → kerjakan semua latihan bertanda ANOVA. Lalu sapu
+        <a href="regresi.html">Regresi</a>, fokus pada arti kolom P dan R².
+      </p>
+    </div>
+    <div class="card">
+      <h4>Punya 3 hari</h4>
+      <p>
+        Satu halaman per hari, dan setiap selesai satu halaman langsung kerjakan
+        latihan yang berkaitan. Hari terakhir: ulangi hanya soal yang dulu salah.
+      </p>
+    </div>
+  </div>
+
+  <div class="box box--jawab">
+    <div class="box__t">Satu kalimat yang merangkum seluruh situs ini</div>
+    <p style="margin-bottom:0">
+      <strong>Setiap output statistik menjawab pertanyaan yang sama:</strong>
+      “apakah pola yang saya lihat ini lebih besar daripada keberisikan datanya?”
+      Kolom $F$ adalah pola dibagi keberisikan, dan kolom $P$ menerjemahkan hasil bagi itu
+      menjadi keputusan. Sisanya hanya soal mengetahui <em>pola apa</em> yang sedang diperiksa
+      pada tiap baris.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__in">
+    <div><h4>Materi</h4><ul>
+      <li><a href="fondasi.html">Fondasi membaca output</a></li>
+      <li><a href="anova.html">Output ANOVA</a></li>
+      <li><a href="faktorial.html">Output faktorial</a></li>
+      <li><a href="regresi.html">Regresi, RSM, ANCOVA</a></li>
+    </ul></div>
+    <div><h4>Latihan</h4><ul>
+      <li><a href="latihan.html">30 latihan interpretasi</a></li>
+      <li><a href="fondasi.html#kalimat">Bank kalimat kesimpulan</a></li>
+      <li><a href="index.html#df">Tabel derajat bebas</a></li>
+    </ul></div>
+    <div><h4>Lain-lain</h4><ul>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="fondasi.html#lima-langkah">Lima langkah baca output</a></li>
+    </ul></div>
+  </div>
+  <div class="footer__bot">
+    <span>Membaca Output Statistik · Persiapan UAS Anstat</span>
+    <span>Semua angka output dihitung dari data nyata</span>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" type="button" aria-label="Kembali ke atas">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" referrerpolicy="no-referrer" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>
