@@ -164,7 +164,7 @@ Semua korelasi antarprediktor di atas 0,96 (nilai mutlak).</pre>
     <div class="box box--rumus">
       <div class="box__t">Membaca VIF — <em>Variance Inflation Factor</em></div>
       <p style="margin-bottom:.5rem">
-        VIF menjawab: “berapa kali lipat ketidakpastian koefisien ini membengkak,
+        VIF menjawab: “berapa kali lipat <em>ragam</em> (kuadrat ketidakpastian) koefisien ini membengkak,
         gara-gara prediktornya bisa ditebak dari prediktor lain?”
       </p>
       <div class="tablewrap" style="margin:.6rem 0">
@@ -180,8 +180,8 @@ Semua korelasi antarprediktor di atas 0,96 (nilai mutlak).</pre>
       </div>
       <p style="margin-bottom:0">
         Di output kita: <strong>18,31 · 55,62 · 74,37</strong> — ketiganya jauh di atas 10.
-        VIF 74 berarti ketidakpastian koefisien <em>Jam kerja</em> membengkak
-        <strong>74 kali lipat</strong> dibanding kalau prediktor itu berdiri sendiri.
+        VIF 74 berarti ragam koefisien <em>Jam kerja</em> membengkak
+        <strong>74 kali lipat</strong>, sehingga SE-nya √74 ≈ <strong>8,6 kali</strong> lebih besar dibanding kalau prediktor itu berdiri sendiri.
       </p>
     </div>
 
